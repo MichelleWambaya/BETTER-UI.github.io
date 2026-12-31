@@ -318,4 +318,11 @@ st.innerHTML=`<div class="site pv" style="--b:${b};--f:${f};--a:${a};--on:${pars
 bs.forEach((x,i)=>x.setAttribute('aria-pressed',i==cur));st.classList.remove('go');if(anim){st.offsetWidth;st.classList.add('go')}}
 const pick=i=>{cur=i;st.style.setProperty('--x',(bs[i].offsetLeft+38)+'px');show(true)};
 bs.forEach((x,i)=>x.onclick=()=>pick(i));bn.oninput=bt.onchange=()=>show(false);$('#mix').onclick=()=>pick((cur+1+Math.floor(Math.random()*(S.length-1)))%S.length);
-$('#want').onclick=()=>{$('#cf textarea').value=`I like the ${S[cur][0]} style for ${bn.value.trim()||'my business'} (${bt.value.toLowerCase()}). `;$('#cf').style.display='';$('#sent').style.display='none';$('#pop').showModal()};show(false)})();</script></body></html>
+$('#want').onclick=()=>{$('#cf textarea').value=`I like the ${S[cur][0]} style for ${bn.value.trim()||'my business'} (${bt.value.toLowerCase()}). `;$('#cf').style.display='';$('#sent').style.display='none';$('#pop').showModal()};show(false)})();</script><script>(()=>{const $=s=>document.querySelector(s),preview=/claude|^$/.test(location.hostname);
+const KEY='3db7b75f-8b5d-41cf-a8f0-f97204f64ee5';
+async function send(f){if(preview)throw 0;const d=Object.fromEntries(new FormData(f));delete d['form-name'];delete d['bot-field'];if(f.querySelector('[name=bot-field]').value)return;
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Better UI: '+(f.id=='cf'?'new project brief':'review request'),...d})});if(!(await r.json()).success)throw 0}
+const fail=()=>preview?'This preview can’t send. It works once the site is hosted.':'That didn’t send. Please try again.';
+const cf=$('#cf'),rf=$('#rf');
+cf.onsubmit=async e=>{e.preventDefault();const b=cf.querySelector('button.btn:not([type=button])'),er=cf.querySelector('.err2');b.disabled=true;er.textContent='Sending…';try{await send(cf);er.textContent='';cf.reset();cf.style.display='none';$('#sent').style.display='block'}catch(x){er.textContent=fail()}b.disabled=false};
+rf.onsubmit=async e=>{e.preventDefault();const er=rf.querySelector('.err2'),m=$('#rmsg'),t=rf.querySelector('textarea');m.textContent='';er.textContent='Sending…';if(t.hidden)t.value='Please notify me when reviews are up.';try{await send(rf);er.textContent='';rf.reset();m.textContent='Thank you, received.'}catch(x){er.textContent=fail()}}})();</script></body></html>
